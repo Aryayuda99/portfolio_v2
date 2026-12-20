@@ -128,12 +128,12 @@ function ProjectInfoBlock({
       </div>
 
       <div {...itemAttr} className="mt-6 lg:mt-7">
-        <button
-          type="button"
-          className="cursor-pointer rounded-full border border-[#0A0A0A] bg-transparent px-6 py-2 font-sans text-sm text-[#0A0A0A] transition-colors duration-300 ease-out hover:bg-[#0A0A0A] hover:text-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
+        <Link
+          to={`/work/${project.slug}`}
+          className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#0A0A0A] bg-transparent px-6 py-2 font-sans text-sm text-[#0A0A0A] transition-colors duration-300 ease-out hover:bg-[#0A0A0A] hover:text-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
         >
           View Work
-        </button>
+        </Link>
       </div>
 
       {showOpenAllWorks && (

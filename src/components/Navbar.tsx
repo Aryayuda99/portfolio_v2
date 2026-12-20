@@ -4,7 +4,7 @@ import { ScrollTrigger } from '../lib/gsap'
 
 export function Navbar() {
   const { pathname } = useLocation()
-  const isDarkRoute = pathname.startsWith('/works')
+  const isDarkRoute = pathname === '/works' || pathname.startsWith('/works/')
 
   const [darkSectionPath, setDarkSectionPath] = useState<string | null>(null)
   const [failedLogoSrc, setFailedLogoSrc] = useState<string | null>(null)

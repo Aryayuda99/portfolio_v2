@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import {
   BrowserRouter,
   Navigate,
@@ -7,21 +7,22 @@ import {
   useLocation,
 } from 'react-router-dom'
 import { Navbar } from './components/Navbar'
-import { useSmoothScroll } from './hooks/useSmoothScroll'
+import { resetSmoothScroll, useSmoothScroll } from './hooks/useSmoothScroll'
 import { ScrollTrigger } from './lib/gsap'
 import { HomePage } from './pages/HomePage'
+import { ProjectDetailPage } from './pages/ProjectDetailPage'
 import { WorksPage } from './pages/WorksPage'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-    document.documentElement.scrollTop = 0
+  useLayoutEffect(() => {
+    resetSmoothScroll()
 
     let innerRaf = 0
     const outerRaf = requestAnimationFrame(() => {
-      if (pathname === '/') {
+      resetSmoothScroll()
+      if (pathname === '/' || pathname.startsWith('/work/')) {
         innerRaf = requestAnimationFrame(() => {
           ScrollTrigger.refresh()
         })
@@ -42,13 +43,14 @@ function AppShell() {
 
   return (
     <>
-      <ScrollToTop />
       <Navbar />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/works" element={<WorksPage />} />
+        <Route path="/work/:slug" element={<ProjectDetailPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <ScrollToTop />
     </>
   )
 }

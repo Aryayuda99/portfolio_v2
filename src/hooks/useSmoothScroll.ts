@@ -3,6 +3,18 @@ import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import { gsap, ScrollTrigger } from '../lib/gsap'
 
+let activeLenis: Lenis | null = null
+
+export function resetSmoothScroll() {
+  ScrollTrigger.clearScrollMemory('manual')
+  if (activeLenis) {
+    activeLenis.scrollTo(0, { immediate: true, force: true })
+    activeLenis.resize()
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  document.documentElement.scrollTop = 0
+}
+
 export function useSmoothScroll() {
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -30,6 +42,8 @@ export function useSmoothScroll() {
       smoothWheel: true,
     })
 
+    activeLenis = lenis
+
     const handleScroll = () => {
       ScrollTrigger.update()
     }
@@ -47,6 +61,9 @@ export function useSmoothScroll() {
 
     return () => {
       isMounted = false
+      if (activeLenis === lenis) {
+        activeLenis = null
+      }
       lenis.off('scroll', handleScroll)
       gsap.ticker.remove(updateTicker)
       lenis.destroy()
