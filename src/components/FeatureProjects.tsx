@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import {
   FEATURE_PROJECTS,
   FEATURE_PROJECTS_HEADING,
@@ -32,7 +33,7 @@ interface ProjectCircleCardProps {
 
 function ProjectCircleCard({
   project,
-  sizeClassName = 'h-[min(50vw,74vh)] w-[min(50vw,74vh)] lg:h-[min(56vw,76vh)] lg:w-[min(56vw,76vh)]',
+  sizeClassName = 'h-[min(46vw,66vh)] w-[min(46vw,66vh)] lg:h-[min(52vw,70vh)] lg:w-[min(52vw,70vh)]',
 }: ProjectCircleCardProps) {
   const [imgError, setImgError] = useState(false)
 
@@ -83,8 +84,8 @@ function OpenAllWorksLink({
       {...(animatedItem ? { 'data-project-text-item': true } : {})}
       className={className}
     >
-      <a
-        href="#works"
+      <Link
+        to="/works"
         className="group inline-flex items-center gap-1.5 font-mono text-sm text-[#0A0A0A] underline underline-offset-4 transition-opacity duration-300 ease-out hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] md:text-[0.95rem]"
       >
         <span>Open All Works</span>
@@ -92,7 +93,7 @@ function OpenAllWorksLink({
           aria-hidden="true"
           className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />
-      </a>
+      </Link>
     </div>
   )
 }
@@ -521,7 +522,7 @@ export function FeatureProjects() {
       >
         <OrbitLines />
         <div className="relative z-10">
-          <h2 className="font-serif text-4xl font-normal tracking-[-0.015em] text-[#0A0A0A] lg:text-5xl">
+          <h2 className="text-center font-serif text-5xl font-normal leading-none tracking-[-0.02em] text-[#0A0A0A] md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem]">
             {FEATURE_PROJECTS_HEADING}
           </h2>
 
@@ -562,8 +563,8 @@ export function FeatureProjects() {
       id="projects"
       className="relative w-full overflow-x-clip bg-[#FAFAFA] text-[#0A0A0A]"
     >
-      {/* Generous editorial scroll runway between AboutPanel (Home) and FeatureProjects */}
-      <div aria-hidden="true" className="hidden h-[65vh] w-full md:block" />
+      {/* Subtle editorial breathing space between AboutPanel and FeatureProjects */}
+      <div aria-hidden="true" className="hidden h-[16vh] w-full md:block" />
 
       {/* Desktop Pinned Spatial Depth Stage (>= 768px) */}
       <div
@@ -572,10 +573,10 @@ export function FeatureProjects() {
       >
         <OrbitLines />
 
-        {/* Top-Left Editorial Section Heading */}
+        {/* Top-Center Editorial Section Heading */}
         <h2
           data-fp-heading
-          className="pointer-events-none absolute top-[12vh] left-[7vw] z-30 font-serif text-4xl font-normal tracking-[-0.015em] text-[#0A0A0A] lg:text-5xl"
+          className="pointer-events-none absolute inset-x-0 top-[4vh] z-30 text-center font-serif text-5xl font-normal leading-none tracking-[-0.02em] text-[#0A0A0A] md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem]"
         >
           {FEATURE_PROJECTS_HEADING}
         </h2>
@@ -585,7 +586,7 @@ export function FeatureProjects() {
           <div
             key={project.id}
             data-project-visual={index}
-            className="absolute top-1/2 left-1/2 z-20 will-change-transform"
+            className="absolute top-[57%] left-1/2 z-20 will-change-transform"
           >
             <ProjectCircleCard project={project} />
           </div>
@@ -600,7 +601,7 @@ export function FeatureProjects() {
             <div
               key={`${project.id}-info`}
               data-project-text-wrap={index}
-              className={`absolute top-1/2 z-30 -translate-y-1/2 ${
+              className={`absolute top-[57%] z-30 -translate-y-1/2 ${
                 isTextLeft
                   ? 'left-[11vw] w-[28vw] max-w-[380px]'
                   : 'left-[62vw] w-[28vw] max-w-[380px]'
@@ -621,7 +622,7 @@ export function FeatureProjects() {
         <OrbitLines />
 
         <div className="relative z-10">
-          <h2 className="font-serif text-4xl font-normal tracking-[-0.015em] text-[#0A0A0A]">
+          <h2 className="text-center font-serif text-5xl font-normal leading-none tracking-[-0.02em] text-[#0A0A0A]">
             {FEATURE_PROJECTS_HEADING}
           </h2>
 

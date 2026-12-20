@@ -1,19 +1,63 @@
-import { FeatureProjects } from './components/FeatureProjects'
-import { HorizontalShowcase } from './components/HorizontalShowcase'
+import { useEffect } from 'react'
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from 'react-router-dom'
 import { Navbar } from './components/Navbar'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
+import { ScrollTrigger } from './lib/gsap'
+import { HomePage } from './pages/HomePage'
+import { WorksPage } from './pages/WorksPage'
 
-export function App() {
+function ScrollToTop() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    document.documentElement.scrollTop = 0
+
+    let innerRaf = 0
+    const outerRaf = requestAnimationFrame(() => {
+      if (pathname === '/') {
+        innerRaf = requestAnimationFrame(() => {
+          ScrollTrigger.refresh()
+        })
+      }
+    })
+
+    return () => {
+      cancelAnimationFrame(outerRaf)
+      cancelAnimationFrame(innerRaf)
+    }
+  }, [pathname])
+
+  return null
+}
+
+function AppShell() {
   useSmoothScroll()
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#0A0A0A]">
+    <>
+      <ScrollToTop />
       <Navbar />
-      <main>
-        <HorizontalShowcase />
-        <FeatureProjects />
-      </main>
-    </div>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/works" element={<WorksPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
+  )
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
   )
 }
 

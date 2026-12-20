@@ -49,23 +49,23 @@ export function HeroPanel() {
 
         {/* Middle-Right: Focal Role & Quote */}
         <div className="relative z-30 mt-14 shrink-0 self-end text-right md:mt-[2.5vh] md:self-start">
-          <div className="overflow-hidden pb-[0.1em] -mb-[0.1em]">
+          <div className="overflow-hidden pt-2 pr-3 pb-2 -mt-2 -mr-3 -mb-2">
             <p
               data-hero-line
-              className="font-serif text-3xl font-black leading-[1.06] tracking-[-0.02em] text-[#0A0A0A] sm:text-4xl md:whitespace-nowrap md:text-[clamp(1.95rem,2.75vw,3.35rem)]"
+              className="font-serif text-3xl font-black leading-[1.08] tracking-[-0.02em] text-[#0A0A0A] sm:text-4xl md:whitespace-nowrap md:text-[clamp(1.95rem,2.75vw,3.35rem)]"
             >
               {HERO_DATA.rolePrimary}
             </p>
           </div>
-          <div className="mt-1.5 overflow-hidden pb-[0.14em] -mb-[0.14em]">
+          <div className="mt-1.5 overflow-hidden pt-2 pr-3 pb-3 -mt-2 -mr-3 -mb-3">
             <p
               data-hero-line
-              className="font-serif text-[2.5rem] font-black leading-[0.98] tracking-[-0.025em] text-[#0A0A0A] sm:text-6xl md:whitespace-nowrap md:text-[clamp(3.15rem,5.4vw,6.6rem)]"
+              className="font-serif text-[2.5rem] font-black leading-[1.02] tracking-[-0.025em] text-[#0A0A0A] sm:text-6xl md:whitespace-nowrap md:text-[clamp(3.15rem,5.4vw,6.6rem)]"
             >
               {HERO_DATA.roleSecondary}
             </p>
           </div>
-          <div className="mt-3 overflow-hidden pb-[0.1em] -mb-[0.1em] md:mt-4">
+          <div className="mt-3 overflow-hidden pr-2 pb-1.5 -mr-2 -mb-1.5 md:mt-4">
             <p
               data-hero-line
               className="font-serif text-xs font-normal leading-relaxed text-[#1A1A1A] sm:text-sm md:whitespace-nowrap md:text-[clamp(0.78rem,0.95vw,1.02rem)]"
