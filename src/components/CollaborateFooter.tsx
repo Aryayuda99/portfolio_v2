@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { CONTACT_CONFIG, SOCIAL_LINKS } from '../data/contact'
+import { smoothScrollTo } from '../hooks/useSmoothScroll'
 import { gsap, useGSAP } from '../lib/gsap'
 
 interface CursorPillProps {
@@ -108,7 +109,7 @@ function RollingLetterSlot({
         <span
           data-cursor-scroll={cursor.key}
           aria-hidden="true"
-          className={`pointer-events-none absolute z-20 scale-90 md:scale-100 ${cursor.positionClass}`}
+          className={`pointer-events-none absolute z-20 origin-center scale-[0.68] sm:scale-85 md:scale-95 lg:scale-100 ${cursor.positionClass}`}
         >
           <span
             data-cursor-parallax={cursor.key}
@@ -400,14 +401,14 @@ export function CollaborateFooter() {
     <footer
       ref={footerRef}
       id="collaborate-section"
-      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#0A0A0A] px-6 pt-24 pb-10 text-[#FAFAFA] md:px-14 lg:px-20"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#0A0A0A] px-5 pt-20 pb-8 text-[#FAFAFA] sm:px-8 sm:pt-24 sm:pb-10 md:px-14 lg:min-h-screen lg:px-20"
     >
       {/* Center 3-Line Monumental Kinetic Typography + Rolling Letter Reels */}
       <div
         ref={kineticAreaRef}
         className="relative my-auto flex w-full flex-col items-center justify-center py-10 md:py-12"
       >
-        <div className="flex flex-col items-center text-center font-sans text-[clamp(3.2rem,11.5vw,11.2rem)] font-medium leading-[1.04] tracking-[-0.04em] text-[#FAFAFA] select-none">
+        <div className="flex flex-col items-center gap-1 text-center font-sans text-[clamp(2.2rem,10.8vw,11.2rem)] font-medium leading-[1.12] tracking-[-0.04em] text-[#FAFAFA] select-none sm:gap-0 sm:leading-[1.06] md:leading-[1.04]">
           {/* Line 1: Visualise it. */}
           <p className="relative flex items-center justify-center whitespace-nowrap">
             <span>Vis</span>
@@ -419,7 +420,8 @@ export function CollaborateFooter() {
                 key: 'u',
                 label: 'UI/UX',
                 dotColor: '#22C55E',
-                positionClass: 'top-[42%] -left-12 sm:-left-14 md:-left-16',
+                positionClass:
+                  '-top-6 -left-8 sm:top-[35%] sm:-left-14 md:top-[42%] md:-left-16',
               }}
             />
             <span>alise&nbsp;</span>
@@ -438,7 +440,8 @@ export function CollaborateFooter() {
                 key: 'r',
                 label: 'Web Dev',
                 dotColor: '#3B82F6',
-                positionClass: 'top-[72%] -left-10 sm:-left-12 md:-left-12',
+                positionClass:
+                  'top-[78%] -left-6 sm:top-[72%] sm:-left-12 md:-left-12',
               }}
             />
             <RollingLetterSlot reelKey="b" char="b" direction="up" />
@@ -451,7 +454,8 @@ export function CollaborateFooter() {
                 key: 's',
                 label: 'System',
                 dotColor: '#F59E0B',
-                positionClass: '-top-3 left-4 sm:-top-4 md:-top-5 md:left-6',
+                positionClass:
+                  '-top-5 left-1 sm:-top-4 sm:left-4 md:-top-5 md:left-6',
               }}
             />
             <span>e it.</span>
@@ -468,7 +472,8 @@ export function CollaborateFooter() {
                 key: 'a',
                 label: 'Creative',
                 dotColor: '#A855F7',
-                positionClass: 'top-[58%] left-[45%] md:top-[62%] md:left-[55%]',
+                positionClass:
+                  'top-[84%] left-[25%] sm:top-[62%] sm:left-[45%] md:left-[55%]',
               }}
             />
             <RollingLetterSlot reelKey="l" char="l" direction="down" />
@@ -478,17 +483,17 @@ export function CollaborateFooter() {
       </div>
 
       {/* Bottom Interactive CTA + Footer Bar */}
-      <div data-footer-bottom className="w-full pt-10 md:pt-14">
+      <div data-footer-bottom className="w-full pt-8 sm:pt-10 md:pt-14">
         {/* Interactive CTA */}
-        <div data-footer-reveal className="mb-10 md:mb-14">
+        <div data-footer-reveal className="mb-8 sm:mb-10 md:mb-14">
           <a
             href={mailtoHref}
-            className="group relative inline-flex items-center gap-3 pb-2 font-sans text-3xl font-normal tracking-tight text-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA] md:text-5xl"
+            className="group relative inline-flex items-center gap-2.5 pb-2 font-sans text-[clamp(1.75rem,7.2vw,3rem)] font-normal tracking-tight text-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA] sm:gap-3"
           >
             <span>Let&rsquo;s Collaborate</span>
             <ArrowUpRight
               aria-hidden="true"
-              className="h-7 w-7 transition-transform duration-300 ease-out group-hover:translate-x-1.5 group-hover:-translate-y-1.5 md:h-10 md:w-10"
+              className="h-6 w-6 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1.5 group-hover:-translate-y-1.5 sm:h-8 sm:w-8 md:h-10 md:w-10"
             />
             <span
               aria-hidden="true"
@@ -500,15 +505,15 @@ export function CollaborateFooter() {
         {/* Footer Bottom Bar */}
         <div
           data-footer-reveal
-          className="flex flex-col gap-6 border-t border-white/10 pt-6 md:flex-row md:items-center md:justify-between"
+          className="flex flex-col gap-5 border-t border-white/10 pt-5 sm:gap-6 sm:pt-6 md:flex-row md:items-center md:justify-between"
         >
           {/* Left: Monogram AY + Copyright */}
           <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
             <button
               type="button"
               aria-label="Back to top"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="inline-flex cursor-pointer items-center text-[#FAFAFA] opacity-80 transition-opacity duration-200 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA]"
+              onClick={() => smoothScrollTo(0)}
+              className="inline-flex min-h-9 cursor-pointer items-center text-[#FAFAFA] opacity-80 transition-opacity duration-200 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA]"
             >
               {logoError ? (
                 <span className="font-serif text-base font-bold leading-none tracking-[-0.08em] select-none">

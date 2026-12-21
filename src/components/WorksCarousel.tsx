@@ -234,7 +234,7 @@ function WorkCardSurface({ item, isActive }: WorkCardSurfaceProps) {
 
       {/* Bottom White Footer Bar */}
       <div className="flex items-center justify-between gap-2 px-1.5 pt-2.5 pb-1">
-        <span className="truncate font-sans text-sm font-medium text-[#0A0A0A]">
+        <span className="min-w-0 truncate font-sans text-xs font-medium text-[#0A0A0A] sm:text-sm">
           {item.title}
         </span>
 
@@ -242,7 +242,7 @@ function WorkCardSurface({ item, isActive }: WorkCardSurfaceProps) {
           {item.tags.slice(0, 2).map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-[#0A0A0A]/40 px-2.5 py-0.5 font-sans text-[11px] leading-tight text-[#0A0A0A] whitespace-nowrap"
+              className="rounded-full border border-[#0A0A0A]/40 px-2 py-0.5 font-sans text-[10px] leading-tight text-[#0A0A0A] whitespace-nowrap sm:px-2.5 sm:text-[11px]"
             >
               {tag}
             </span>
@@ -459,7 +459,7 @@ export function WorksCarousel() {
         }}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="relative h-[300px] w-full cursor-grab overflow-hidden select-none active:cursor-grabbing sm:h-[340px] md:h-[360px] lg:h-[390px]"
+        className="relative h-[265px] w-full cursor-grab touch-pan-y overflow-hidden select-none active:cursor-grabbing sm:h-[330px] md:h-[360px] lg:h-[390px]"
         style={{
           perspective: '1400px',
           perspectiveOrigin: '50% 50%',
@@ -503,12 +503,12 @@ export function WorksCarousel() {
       </div>
 
       {/* Bottom Carousel Navigation Controls */}
-      <div className="mt-8 flex items-center justify-center gap-5 px-6 sm:gap-7 md:mt-10">
+      <div className="mt-6 flex items-center justify-center gap-3 px-4 sm:mt-8 sm:gap-7 sm:px-6 md:mt-10">
         <button
           type="button"
           onClick={() => navigateBy(-1)}
           aria-label="Previous project"
-          className="cursor-pointer rounded-full bg-[#E5E5E5] px-5 py-1.5 font-sans text-xs font-medium text-[#0A0A0A] transition-colors duration-200 ease-out hover:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA]"
+          className="min-h-10 cursor-pointer rounded-full bg-[#E5E5E5] px-4 py-1.5 font-sans text-xs font-medium text-[#0A0A0A] transition-colors duration-200 ease-out hover:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA] sm:px-5"
         >
           Prev
         </button>
@@ -517,7 +517,7 @@ export function WorksCarousel() {
         <div
           role="tablist"
           aria-label="Project slides"
-          className="flex items-center gap-2 sm:gap-2.5"
+          className="flex items-center gap-1.5 sm:gap-2.5"
         >
           {ALL_WORKS.map((item, index) => {
             const isActive = index === activeIndex
@@ -530,13 +530,13 @@ export function WorksCarousel() {
                 aria-selected={isActive}
                 aria-label={`Go to ${item.title}`}
                 onClick={() => goToIndex(index)}
-                className="group flex h-6 cursor-pointer items-center justify-center px-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAFAFA]"
+                className="group flex h-8 cursor-pointer items-center justify-center px-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAFAFA]"
               >
                 <span
                   className={`block h-[2px] rounded-full transition-all duration-300 ease-out ${
                     isActive
-                      ? 'w-7 bg-[#FAFAFA] sm:w-8'
-                      : 'w-4 bg-[#444444] group-hover:bg-[#777777] sm:w-5'
+                      ? 'w-6 bg-[#FAFAFA] sm:w-8'
+                      : 'w-3 bg-[#444444] group-hover:bg-[#777777] sm:w-5'
                   }`}
                 />
               </button>
@@ -548,7 +548,7 @@ export function WorksCarousel() {
           type="button"
           onClick={() => navigateBy(1)}
           aria-label="Next project"
-          className="cursor-pointer rounded-full bg-[#FAFAFA] px-5 py-1.5 font-sans text-xs font-medium text-[#0A0A0A] transition-colors duration-200 ease-out hover:bg-[#E5E5E5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA]"
+          className="min-h-10 cursor-pointer rounded-full bg-[#FAFAFA] px-4 py-1.5 font-sans text-xs font-medium text-[#0A0A0A] transition-colors duration-200 ease-out hover:bg-[#E5E5E5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA] sm:px-5"
         >
           Next
         </button>

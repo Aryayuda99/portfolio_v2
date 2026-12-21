@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import type { ProjectGalleryItem } from '../data/projectDetails'
+import { setSmoothScrollLocked } from '../hooks/useSmoothScroll'
 import { gsap } from '../lib/gsap'
 
 interface ImageLightboxProps {
@@ -19,6 +20,7 @@ export function ImageLightbox({
   const backdropRef = useRef<HTMLDivElement | null>(null)
   const contentRef = useRef<HTMLDivElement | null>(null)
   const isClosingRef = useRef(false)
+  const touchStartXRef = useRef<number | null>(null)
   const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({})
 
   const isOpen =
@@ -71,8 +73,10 @@ export function ImageLightbox({
     if (!isOpen) return
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    setSmoothScrollLocked(true)
     return () => {
       document.body.style.overflow = previousOverflow
+      setSmoothScrollLocked(false)
     }
   }, [isOpen])
 
@@ -135,6 +139,24 @@ export function ImageLightbox({
     return null
   }
 
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    touchStartXRef.current = event.touches[0]?.clientX ?? null
+  }
+
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    if (touchStartXRef.current === null || total <= 1) return
+    const endX = event.changedTouches[0]?.clientX ?? touchStartXRef.current
+    const deltaX = endX - touchStartXRef.current
+    touchStartXRef.current = null
+    if (Math.abs(deltaX) > 45) {
+      if (deltaX < 0) {
+        handleNext()
+      } else {
+        handlePrev()
+      }
+    }
+  }
+
   const isImageBroken = Boolean(failedSrcs[currentItem.src])
   const indexLabel = `${String(activeIndex + 1).padStart(2, '0')} / ${String(
     total,
@@ -148,7 +170,9 @@ export function ImageLightbox({
       aria-label={currentItem.alt}
       data-lenis-prevent
       onClick={handleClose}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-8 md:p-12"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/92 p-4 backdrop-blur-sm sm:p-8 md:p-12"
     >
       {/* Close Button */}
       <button
@@ -158,12 +182,12 @@ export function ImageLightbox({
           event.stopPropagation()
           handleClose()
         }}
-        className="fixed top-5 right-5 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-[#FAFAFA] transition-colors duration-200 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA] sm:top-7 sm:right-7"
+        className="fixed top-4 right-4 z-20 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-[#FAFAFA] transition-colors duration-200 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA] sm:top-7 sm:right-7"
       >
         <X className="h-5 w-5" />
       </button>
 
-      {/* Previous Button */}
+      {/* Previous Button (Tablet & Desktop side arrow) */}
       {total > 1 && (
         <button
           type="button"
@@ -172,13 +196,13 @@ export function ImageLightbox({
             event.stopPropagation()
             handlePrev()
           }}
-          className="fixed top-1/2 left-3 z-20 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-[#FAFAFA] transition-colors duration-200 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA] sm:left-6 sm:h-11 sm:w-11"
+          className="fixed top-1/2 left-6 z-20 hidden h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-[#FAFAFA] transition-colors duration-200 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA] sm:flex"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
       )}
 
-      {/* Next Button */}
+      {/* Next Button (Tablet & Desktop side arrow) */}
       {total > 1 && (
         <button
           type="button"
@@ -187,7 +211,7 @@ export function ImageLightbox({
             event.stopPropagation()
             handleNext()
           }}
-          className="fixed top-1/2 right-3 z-20 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-[#FAFAFA] transition-colors duration-200 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA] sm:right-6 sm:h-11 sm:w-11"
+          className="fixed top-1/2 right-6 z-20 hidden h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-[#FAFAFA] transition-colors duration-200 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA] sm:flex"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
@@ -199,7 +223,7 @@ export function ImageLightbox({
         onClick={(event) => event.stopPropagation()}
         className="relative flex w-full max-w-5xl flex-col items-center will-change-transform"
       >
-        <div className="w-full overflow-hidden rounded-2xl border border-white/10 bg-[#171717] shadow-2xl">
+        <div className="w-full overflow-hidden rounded-xl border border-white/10 bg-[#171717] shadow-2xl sm:rounded-2xl">
           {isImageBroken ? (
             <div className="flex aspect-[16/10] w-full flex-col items-center justify-center bg-[#E5E5E5] px-6 text-center">
               <span className="font-mono text-xs tracking-wider text-[#525252] uppercase">
@@ -214,20 +238,53 @@ export function ImageLightbox({
               onError={() =>
                 setFailedSrcs((prev) => ({ ...prev, [currentItem.src]: true }))
               }
-              className="max-h-[76vh] w-full bg-[#111111] object-contain"
+              className="max-h-[70vh] w-full bg-[#111111] object-contain sm:max-h-[76vh]"
             />
           )}
         </div>
 
         {/* Counter & Caption */}
         <div className="mt-4 flex w-full items-center justify-between gap-4 px-1 font-mono text-xs">
-          <span className="tracking-widest text-white/60">{indexLabel}</span>
+          <span className="shrink-0 tracking-widest text-white/60">
+            {indexLabel}
+          </span>
           {currentItem.caption && (
             <span className="truncate text-right text-white/85">
               {currentItem.caption}
             </span>
           )}
         </div>
+
+        {/* Mobile Bottom Prev/Next Controls (unobstructed image viewing) */}
+        {total > 1 && (
+          <div className="mt-5 flex items-center justify-center gap-4 sm:hidden">
+            <button
+              type="button"
+              aria-label="Previous image"
+              onClick={(event) => {
+                event.stopPropagation()
+                handlePrev()
+              }}
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-[#FAFAFA] transition-colors duration-200 active:bg-white/25"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <span className="font-mono text-[11px] tracking-widest text-white/50 uppercase">
+              Swipe
+            </span>
+            <button
+              type="button"
+              aria-label="Next image"
+              onClick={(event) => {
+                event.stopPropagation()
+                handleNext()
+              }}
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-[#FAFAFA] transition-colors duration-200 active:bg-white/25"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )

@@ -1,13 +1,15 @@
 import type { RefObject } from 'react'
 
 interface CurvedLineProps {
-  pathRef: RefObject<SVGPathElement | null>
+  desktopPathRef: RefObject<SVGPathElement | null>
+  mobilePathRef: RefObject<SVGPathElement | null>
 }
 
-export const CURVED_LINE_SEAM_X = 1440
+export const CURVED_LINE_SEAM_X_DESKTOP = 1440
+export const CURVED_LINE_SEAM_X_MOBILE = 600
 
-// Continuous 2-panel ribbon path matching Mockup 1 (0..1440) and Mockup 2 (1440..2880)
-const CURVED_LINE_PATH = [
+// Desktop continuous 2-panel ribbon path (0..1440 HeroPanel, 1440..2880 AboutPanel)
+const DESKTOP_CURVED_LINE_PATH = [
   'M -20 518',
   'C 110 462, 260 458, 430 518',
   'C 680 606, 890 806, 1080 792',
@@ -32,23 +34,62 @@ const CURVED_LINE_PATH = [
   'C 2746 126, 2710 64, 2706 -20',
 ].join(' ')
 
-export function CurvedLine({ pathRef }: CurvedLineProps) {
+// Mobile & tablet continuous 2-panel ribbon path (0..600 HeroPanel, 600..1200 AboutPanel)
+const MOBILE_CURVED_LINE_PATH = [
+  'M -20 430',
+  'C 75 375, 175 372, 275 432',
+  'C 375 492, 465 520, 535 442',
+  'C 565 408, 582 368, 600 342',
+  'C 640 284, 710 296, 785 288',
+  'C 860 280, 915 248, 955 215',
+  'C 988 188, 1018 198, 1020 238',
+  'C 1022 278, 992 316, 1028 334',
+  'C 1064 352, 1118 320, 1138 265',
+  'C 1156 216, 1126 178, 1104 196',
+  'C 1082 214, 1094 260, 1136 276',
+  'C 1178 292, 1196 226, 1170 148',
+  'C 1148 84, 1126 32, 1122 -24',
+].join(' ')
+
+export function CurvedLine({ desktopPathRef, mobilePathRef }: CurvedLineProps) {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 2880 900"
-      preserveAspectRatio="none"
-      className="pointer-events-none absolute inset-0 z-20 hidden h-full w-[200vw] md:block"
-    >
-      <path
-        ref={pathRef}
-        d={CURVED_LINE_PATH}
-        fill="none"
-        stroke="#8C8D8F"
-        strokeWidth={11}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <>
+      {/* Desktop (>= 1024px) */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 2880 900"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 z-20 hidden h-full w-[200vw] lg:block"
+      >
+        <path
+          ref={desktopPathRef}
+          d={DESKTOP_CURVED_LINE_PATH}
+          fill="none"
+          stroke="#8C8D8F"
+          strokeWidth={11}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+
+      {/* Mobile & Tablet (< 1024px) */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1200 900"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 z-20 block h-full w-[200vw] lg:hidden"
+      >
+        <path
+          ref={mobilePathRef}
+          d={MOBILE_CURVED_LINE_PATH}
+          fill="none"
+          stroke="#8C8D8F"
+          strokeWidth={7.5}
+          vectorEffect="non-scaling-stroke"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </>
   )
 }

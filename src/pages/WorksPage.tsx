@@ -28,15 +28,15 @@ export function WorksPage() {
   return (
     <main
       ref={pageRef}
-      className="flex min-h-screen flex-col justify-between overflow-x-clip bg-[#111111] pt-24 pb-12 text-[#FAFAFA] sm:pt-28 md:pt-32 md:pb-14"
+      className="flex min-h-[100svh] flex-col justify-between overflow-x-clip bg-[#111111] pt-24 pb-10 text-[#FAFAFA] sm:pt-28 sm:pb-12 md:pt-32 md:pb-14"
     >
       {/* Top 2-Column Editorial Header */}
-      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 md:px-12">
-        <div className="grid grid-cols-1 items-start gap-7 md:grid-cols-12 md:items-end md:gap-10">
+      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 md:px-12">
+        <div className="grid grid-cols-1 items-start gap-6 sm:gap-7 md:grid-cols-12 md:items-end md:gap-10">
           <div className="md:col-span-7">
             <h1
               data-works-reveal
-              className="font-serif text-3xl font-normal leading-[1.15] tracking-[-0.015em] text-[#FAFAFA] sm:text-4xl md:text-5xl"
+              className="font-serif text-[clamp(1.8rem,7.4vw,3rem)] font-normal leading-[1.15] tracking-[-0.015em] text-[#FAFAFA]"
             >
               Crafting digital works that aren&apos;t just functional, but
               memorable.
@@ -56,7 +56,7 @@ export function WorksPage() {
             <div data-works-reveal className="mt-5">
               <Link
                 to="/"
-                className="group inline-flex items-center gap-1.5 rounded-full bg-[#FAFAFA] px-5 py-2 font-sans text-xs font-medium text-[#0A0A0A] transition-colors duration-300 ease-out hover:bg-[#E5E5E5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA]"
+                className="group inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#FAFAFA] px-5 py-2 font-sans text-xs font-medium text-[#0A0A0A] transition-colors duration-300 ease-out hover:bg-[#E5E5E5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA]"
               >
                 <span
                   aria-hidden="true"

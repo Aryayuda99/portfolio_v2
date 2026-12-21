@@ -15,6 +15,29 @@ export function resetSmoothScroll() {
   document.documentElement.scrollTop = 0
 }
 
+export function smoothScrollTo(target: number | HTMLElement | string) {
+  if (activeLenis) {
+    activeLenis.scrollTo(target, { duration: 1.1 })
+    return
+  }
+  if (typeof target === 'number') {
+    window.scrollTo({ top: target, behavior: 'smooth' })
+    return
+  }
+  const el =
+    typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target
+  el?.scrollIntoView({ behavior: 'smooth' })
+}
+
+export function setSmoothScrollLocked(locked: boolean) {
+  if (!activeLenis) return
+  if (locked) {
+    activeLenis.stop()
+  } else {
+    activeLenis.start()
+  }
+}
+
 export function useSmoothScroll() {
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(

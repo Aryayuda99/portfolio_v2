@@ -33,7 +33,7 @@ interface ProjectCircleCardProps {
 
 function ProjectCircleCard({
   project,
-  sizeClassName = 'h-[min(46vw,66vh)] w-[min(46vw,66vh)] lg:h-[min(52vw,70vh)] lg:w-[min(52vw,70vh)]',
+  sizeClassName = 'h-[min(46vw,64vh)] w-[min(46vw,64vh)] xl:h-[min(52vw,70vh)] xl:w-[min(52vw,70vh)]',
 }: ProjectCircleCardProps) {
   const [imgError, setImgError] = useState(false)
 
@@ -86,7 +86,7 @@ function OpenAllWorksLink({
     >
       <Link
         to="/works"
-        className="group inline-flex items-center gap-1.5 font-mono text-sm text-[#0A0A0A] underline underline-offset-4 transition-opacity duration-300 ease-out hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] md:text-[0.95rem]"
+        className="group inline-flex min-h-11 items-center gap-1.5 font-mono text-sm text-[#0A0A0A] underline underline-offset-4 transition-opacity duration-300 ease-out hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] md:text-[0.95rem]"
       >
         <span>Open All Works</span>
         <ArrowUpRight
@@ -130,7 +130,7 @@ function ProjectInfoBlock({
       <div {...itemAttr} className="mt-6 lg:mt-7">
         <Link
           to={`/work/${project.slug}`}
-          className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#0A0A0A] bg-transparent px-6 py-2 font-sans text-sm text-[#0A0A0A] transition-colors duration-300 ease-out hover:bg-[#0A0A0A] hover:text-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
+          className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-[#0A0A0A] bg-transparent px-6 py-2.5 font-sans text-sm text-[#0A0A0A] transition-colors duration-300 ease-out hover:bg-[#0A0A0A] hover:text-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
         >
           View Work
         </Link>
@@ -158,8 +158,8 @@ export function FeatureProjects() {
 
       const mm = gsap.matchMedia()
 
-      // A. Desktop (>= 768px): Pinned 3D Spatial Fly-Through Timeline
-      mm.add('(min-width: 768px)', () => {
+      // A. Desktop (>= 1024px): Pinned 3D Spatial Fly-Through Timeline
+      mm.add('(min-width: 1024px)', () => {
         const stage = desktopStageRef.current
         if (!stage) return
 
@@ -271,11 +271,13 @@ export function FeatureProjects() {
         gsap.set(textItems1, { y: 30, opacity: 0, filter: 'blur(6px)' })
         gsap.set(textItems2, { y: 30, opacity: 0, filter: 'blur(6px)' })
 
+        const TOTAL_TIMELINE_DURATION = 5.6
+
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: stage,
             start: 'top top',
-            end: '+=380%',
+            end: '+=510%',
             pin: true,
             scrub: 1.8,
             anticipatePin: 1,
@@ -283,18 +285,18 @@ export function FeatureProjects() {
           },
         })
 
-        // Synchronized 3D celestial drift on OrbitLines across full timeline (0 -> 4.2)
+        // Synchronized 3D celestial drift on OrbitLines across full timeline (0 -> 5.6)
         if (orbitGroup) {
           gsap.set(orbitGroup, { scale: 1, rotation: -1.5, x: 20, y: -14 })
           tl.to(
             orbitGroup,
             {
-              scale: 1.18,
-              rotation: 2.5,
-              x: -54,
-              y: 34,
+              scale: 1.22,
+              rotation: 3.5,
+              x: -68,
+              y: 44,
               ease: 'none',
-              duration: 4.2,
+              duration: TOTAL_TIMELINE_DURATION,
             },
             0,
           )
@@ -302,14 +304,22 @@ export function FeatureProjects() {
         if (orbitForward.length > 0) {
           tl.to(
             orbitForward,
-            { strokeDashoffset: -260, ease: 'none', duration: 4.2 },
+            {
+              strokeDashoffset: -340,
+              ease: 'none',
+              duration: TOTAL_TIMELINE_DURATION,
+            },
             0,
           )
         }
         if (orbitReverse.length > 0) {
           tl.to(
             orbitReverse,
-            { strokeDashoffset: 210, ease: 'none', duration: 4.2 },
+            {
+              strokeDashoffset: 275,
+              ease: 'none',
+              duration: TOTAL_TIMELINE_DURATION,
+            },
             0,
           )
         }
@@ -482,12 +492,12 @@ export function FeatureProjects() {
           3.15,
         )
 
-        // Calm final dwell on Project 3 before unpinning
-        tl.to({}, { duration: 0.4 }, 3.8)
+        // Heavy final dwell on Project 3 (Sortify) before unpinning into CollaborateFooter
+        tl.to({}, { duration: TOTAL_TIMELINE_DURATION - 3.8 }, 3.8)
       })
 
-      // B. Mobile (< 768px): Vertical Scroll Reveals (no pinning)
-      mm.add('(max-width: 767px)', () => {
+      // B. Mobile & Tablet (< 1024px): Vertical Editorial Reveals (no pinning)
+      mm.add('(max-width: 1023px)', () => {
         const mobileCards = gsap.utils.toArray<HTMLElement>(
           '[data-mobile-project-card]',
           section,
@@ -564,19 +574,19 @@ export function FeatureProjects() {
       className="relative w-full overflow-x-clip bg-[#FAFAFA] text-[#0A0A0A]"
     >
       {/* Subtle editorial breathing space between AboutPanel and FeatureProjects */}
-      <div aria-hidden="true" className="hidden h-[16vh] w-full md:block" />
+      <div aria-hidden="true" className="hidden h-[16vh] w-full lg:block" />
 
-      {/* Desktop Pinned Spatial Depth Stage (>= 768px) */}
+      {/* Desktop Pinned Spatial Depth Stage (>= 1024px) */}
       <div
         ref={desktopStageRef}
-        className="relative hidden h-screen w-full overflow-hidden md:block"
+        className="relative hidden h-screen w-full overflow-hidden lg:block"
       >
         <OrbitLines />
 
         {/* Top-Center Editorial Section Heading */}
         <h2
           data-fp-heading
-          className="pointer-events-none absolute inset-x-0 top-[4vh] z-30 text-center font-serif text-5xl font-normal leading-none tracking-[-0.02em] text-[#0A0A0A] md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem]"
+          className="pointer-events-none absolute inset-x-0 top-[4vh] z-30 text-center font-serif text-5xl font-normal leading-none tracking-[-0.02em] text-[#0A0A0A] lg:text-[4.25rem] xl:text-[4.75rem]"
         >
           {FEATURE_PROJECTS_HEADING}
         </h2>
@@ -603,8 +613,8 @@ export function FeatureProjects() {
               data-project-text-wrap={index}
               className={`absolute top-[57%] z-30 -translate-y-1/2 ${
                 isTextLeft
-                  ? 'left-[11vw] w-[28vw] max-w-[380px]'
-                  : 'left-[62vw] w-[28vw] max-w-[380px]'
+                  ? 'left-[9vw] w-[30vw] max-w-[380px] xl:left-[11vw] xl:w-[28vw]'
+                  : 'left-[62vw] w-[30vw] max-w-[380px] xl:w-[28vw]'
               }`}
             >
               <ProjectInfoBlock
@@ -617,34 +627,43 @@ export function FeatureProjects() {
         })}
       </div>
 
-      {/* Mobile Vertical Editorial Stack (< 768px) */}
-      <div className="relative block w-full overflow-x-clip px-6 py-24 sm:px-10 md:hidden">
+      {/* Mobile & Tablet Vertical Editorial Stack (< 1024px) */}
+      <div className="relative block w-full overflow-x-clip px-5 py-20 sm:px-8 sm:py-24 md:px-14 md:py-28 lg:hidden">
         <OrbitLines />
 
-        <div className="relative z-10">
-          <h2 className="text-center font-serif text-5xl font-normal leading-none tracking-[-0.02em] text-[#0A0A0A]">
+        <div className="relative z-10 mx-auto max-w-4xl">
+          <h2 className="text-center font-serif text-[clamp(2.35rem,9vw,3.75rem)] font-normal leading-none tracking-[-0.02em] text-[#0A0A0A]">
             {FEATURE_PROJECTS_HEADING}
           </h2>
 
-          <div className="mt-12 space-y-20">
-            {FEATURE_PROJECTS.map((project) => (
-              <article
-                key={project.id}
-                data-mobile-project-card
-                className="flex flex-col items-center gap-8"
-              >
-                <ProjectCircleCard
-                  project={project}
-                  sizeClassName="h-[min(86vw,340px)] w-[min(86vw,340px)]"
-                />
-                <div className="w-full max-w-[340px]">
-                  <ProjectInfoBlock project={project} />
-                </div>
-              </article>
-            ))}
+          <div className="mt-12 space-y-20 sm:mt-16 sm:space-y-24 md:mt-20 md:space-y-28">
+            {FEATURE_PROJECTS.map((project, index) => {
+              const isVisualRight = project.align === 'right'
+
+              return (
+                <article
+                  key={project.id}
+                  data-mobile-project-card
+                  className={`flex flex-col items-center gap-7 sm:gap-9 md:items-center md:justify-between md:gap-12 ${
+                    isVisualRight ? 'md:flex-row-reverse' : 'md:flex-row'
+                  }`}
+                >
+                  <ProjectCircleCard
+                    project={project}
+                    sizeClassName="h-[min(84vw,330px)] w-[min(84vw,330px)] sm:h-[min(66vw,380px)] sm:w-[min(66vw,380px)] md:h-[min(45vw,400px)] md:w-[min(45vw,400px)]"
+                  />
+                  <div className="w-full max-w-[330px] sm:max-w-[380px] md:max-w-[300px]">
+                    <p className="mb-2 font-mono text-[11px] tracking-[0.16em] text-[#8A8A8A]">
+                      0{index + 1} / 0{FEATURE_PROJECTS.length}
+                    </p>
+                    <ProjectInfoBlock project={project} />
+                  </div>
+                </article>
+              )
+            })}
           </div>
 
-          <OpenAllWorksLink className="mt-16 flex justify-center" />
+          <OpenAllWorksLink className="mt-16 flex justify-center sm:mt-20" />
         </div>
       </div>
     </section>

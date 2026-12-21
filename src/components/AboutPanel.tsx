@@ -32,20 +32,20 @@ export function AboutPanel() {
   return (
     <section
       id="about"
-      className="relative flex w-full flex-col pt-8 md:h-screen md:w-screen md:shrink-0 md:flex-row md:pt-0"
+      className="relative flex h-full w-screen shrink-0 flex-col justify-between pt-16 pb-6 sm:pt-20 sm:pb-8 md:pt-24 md:pb-10 lg:flex-row lg:pt-0 lg:pb-0"
     >
-      {/* Left Side (~45.5%): 3-Layer Depth Composition (z-10 box -> z-20 CurvedLine -> z-30 portrait) */}
-      <div className="relative flex min-h-[440px] w-full items-end justify-center px-6 sm:min-h-[520px] md:h-full md:min-h-0 md:w-[45.5%] md:justify-start md:px-0">
-        {/* Layer 1 (z-10): Solid grey backdrop aligned with AY logo (7vw left) & flush to bottom */}
+      {/* Left / Top Side: 3-Layer Depth Composition (z-10 box -> z-20 CurvedLine -> z-30 portrait) */}
+      <div className="relative flex h-[40%] max-h-[380px] min-h-[210px] w-full items-end justify-center px-5 sm:h-[43%] sm:max-h-[430px] sm:px-8 md:h-[46%] md:max-h-[470px] md:px-14 lg:h-full lg:max-h-none lg:min-h-0 lg:w-[45.5%] lg:justify-start lg:px-0">
+        {/* Layer 1 (z-10): Solid grey backdrop aligned with AY logo (7vw left on desktop) & flush to bottom */}
         <div
           aria-hidden="true"
-          className="absolute top-6 right-6 bottom-0 left-6 z-10 bg-[#DCDCD9] sm:right-10 sm:left-10 md:top-[11.5%] md:right-0 md:left-[15.4%]"
+          className="absolute top-2 right-5 bottom-0 left-5 z-10 mx-auto max-w-[330px] bg-[#DCDCD9] sm:right-8 sm:left-8 sm:max-w-[400px] md:max-w-[460px] lg:top-[11.5%] lg:right-0 lg:left-[15.4%] lg:mx-0 lg:max-w-none"
         />
 
         {/* Layer 3 (z-30): Monochrome portrait cutout overlapping CurvedLine (z-20) */}
         <div
           data-about-portrait
-          className="pointer-events-none relative z-30 flex h-[410px] w-full max-w-[400px] items-end justify-center select-none sm:h-[490px] md:ml-[15.4%] md:h-[86.5%] md:w-[84.6%] md:max-w-none"
+          className="pointer-events-none relative z-30 flex h-[96%] w-full max-w-[310px] items-end justify-center select-none sm:max-w-[380px] md:max-w-[440px] lg:ml-[15.4%] lg:h-[86.5%] lg:w-[84.6%] lg:max-w-none"
         >
           {portraitError ? (
             <PortraitPlaceholder />
@@ -60,15 +60,15 @@ export function AboutPanel() {
         </div>
       </div>
 
-      {/* Right Side (~54.5%): Editorial Info, Open Breathing Space for SVG Loop, and Stats */}
-      <div className="relative flex w-full flex-col justify-between px-6 pt-12 pb-16 sm:px-10 md:h-full md:w-[54.5%] md:pt-[12.5vh] md:pr-[7vw] md:pb-[10vh] md:pl-8 lg:pl-11">
-        {/* Top Right: 2 Info Columns */}
-        <div className="relative z-30 grid max-w-[560px] grid-cols-1 gap-8 sm:grid-cols-2 md:gap-8 lg:gap-12">
+      {/* Right / Bottom Side: Editorial Info, Breathing Space, and Stats */}
+      <div className="relative mx-auto flex w-full max-w-2xl flex-1 flex-col justify-between px-5 pt-5 sm:px-8 sm:pt-7 md:px-14 md:pt-9 lg:mx-0 lg:h-full lg:w-[54.5%] lg:max-w-none lg:flex-none lg:pt-[12.5vh] lg:pr-[7vw] lg:pb-[10vh] lg:pl-10 xl:pl-11">
+        {/* Top Info Columns */}
+        <div className="relative z-30 grid grid-cols-2 gap-4 sm:gap-8 lg:max-w-[560px] lg:gap-8 xl:gap-12">
           <div data-about-info>
-            <h2 className="mb-3.5 font-mono text-[10.5px] font-medium tracking-[0.1em] text-[#8A8A8A] uppercase md:text-[11px]">
+            <h2 className="mb-1.5 font-mono text-[9.5px] font-medium tracking-[0.1em] text-[#8A8A8A] uppercase sm:mb-2.5 sm:text-[10.5px] lg:mb-3.5 lg:text-[11px]">
               {WHAT_I_DO.label}
             </h2>
-            <ul className="space-y-1 font-serif text-base leading-[1.65] text-[#0A0A0A] md:text-[1.02rem] lg:text-[1.1rem]">
+            <ul className="space-y-0.5 font-serif text-[12.5px] leading-[1.45] text-[#0A0A0A] sm:space-y-1 sm:text-[15px] sm:leading-[1.55] md:text-base lg:text-[1.02rem] lg:leading-[1.65] xl:text-[1.1rem]">
               {WHAT_I_DO.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -76,33 +76,33 @@ export function AboutPanel() {
           </div>
 
           <div data-about-info>
-            <h2 className="mb-3.5 font-mono text-[10.5px] font-medium tracking-[0.1em] text-[#8A8A8A] uppercase md:text-[11px]">
+            <h2 className="mb-1.5 font-mono text-[9.5px] font-medium tracking-[0.1em] text-[#8A8A8A] uppercase sm:mb-2.5 sm:text-[10.5px] lg:mb-3.5 lg:text-[11px]">
               {ABOUT_ME.label}
             </h2>
-            <p className="font-serif text-base leading-[1.6] text-[#0A0A0A] md:text-[1.02rem] lg:text-[1.1rem]">
+            <p className="font-serif text-[12.5px] leading-[1.45] text-[#0A0A0A] sm:text-[15px] sm:leading-[1.55] md:text-base lg:text-[1.02rem] lg:leading-[1.6] xl:text-[1.1rem]">
               {ABOUT_ME.description}
             </p>
           </div>
         </div>
 
-        {/* Middle Right: Intentional whitespace reserved for the CurvedLine wave & loops */}
-        <div aria-hidden="true" className="min-h-10 flex-1 md:min-h-0" />
+        {/* Middle Breathing Space (reserved for CurvedLine wave & loops on desktop) */}
+        <div aria-hidden="true" className="min-h-3 flex-1 lg:min-h-0" />
 
-        {/* Bottom Right: 3-Column Statistics */}
+        {/* Bottom 3-Column Statistics */}
         <div
           data-about-stats
-          className="relative z-30 flex max-w-[580px] items-center justify-between gap-4 sm:justify-start sm:gap-10 lg:gap-14"
+          className="relative z-30 grid max-w-[580px] grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2.5 pt-2 sm:flex sm:items-center sm:justify-start sm:gap-10 sm:pt-3 lg:gap-8 lg:pt-0 xl:gap-14"
         >
           {STATS.map((stat, index) => (
             <Fragment key={stat.id}>
               {index > 0 && (
                 <div
                   aria-hidden="true"
-                  className="h-16 w-px shrink-0 bg-[#1A1A1A] md:h-[4.5rem]"
+                  className="h-11 w-px shrink-0 bg-[#1A1A1A] sm:h-14 lg:h-[4.5rem]"
                 />
               )}
               <div className="min-w-0">
-                <p className="font-serif text-3xl font-bold leading-none tracking-[-0.02em] text-[#0A0A0A] tabular-nums sm:text-4xl lg:text-[2.75rem]">
+                <p className="font-serif text-[clamp(1.5rem,6.5vw,2.25rem)] font-bold leading-none tracking-[-0.02em] text-[#0A0A0A] tabular-nums sm:text-3xl md:text-4xl xl:text-[2.75rem]">
                   <span
                     data-stat-value={stat.value}
                     data-stat-suffix={stat.suffix}
@@ -110,7 +110,7 @@ export function AboutPanel() {
                     0{stat.suffix}
                   </span>
                 </p>
-                <p className="mt-2.5 font-serif text-xs text-[#1A1A1A] sm:text-sm lg:text-[0.95rem]">
+                <p className="mt-1.5 font-serif text-[10.5px] leading-tight text-[#1A1A1A] sm:mt-2 sm:text-xs md:text-sm xl:text-[0.95rem]">
                   {stat.label}
                 </p>
               </div>

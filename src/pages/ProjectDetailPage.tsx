@@ -29,7 +29,7 @@ function ShowcaseImageCard({
       type="button"
       onClick={onClick}
       aria-label={`Zoom ${item.alt}`}
-      className={`group relative block aspect-video w-full cursor-zoom-in overflow-hidden rounded-2xl border border-black/5 bg-white text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] ${
+      className={`group relative block aspect-video w-full cursor-zoom-in overflow-hidden rounded-xl border border-black/5 bg-white text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] sm:rounded-2xl ${
         isHero
           ? 'shadow-[0_12px_40px_rgba(0,0,0,0.06)]'
           : 'shadow-[0_8px_30px_rgba(0,0,0,0.05)]'
@@ -181,13 +181,13 @@ export function ProjectDetailPage() {
 
   return (
     <div ref={pageRef} className="min-h-screen bg-[#FAFAFA] text-[#0A0A0A]">
-      <main className="mx-auto w-full px-6 pt-28 pb-24 sm:px-10 md:px-[7vw] md:pt-32 md:pb-32">
+      <main className="mx-auto w-full px-5 pt-24 pb-20 sm:px-8 sm:pt-28 sm:pb-24 md:px-14 lg:px-[7vw] lg:pt-32 lg:pb-32">
         {/* Minimalist Back Button */}
-        <div data-detail-back className="mb-6">
+        <div data-detail-back className="mb-5 sm:mb-6">
           <button
             type="button"
             onClick={handleBack}
-            className="group inline-flex cursor-pointer items-center gap-2 font-mono text-xs tracking-wider text-[#525252] uppercase transition-colors duration-200 hover:text-[#0A0A0A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
+            className="group inline-flex min-h-10 cursor-pointer items-center gap-2 font-mono text-xs tracking-wider text-[#525252] uppercase transition-colors duration-200 hover:text-[#0A0A0A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
           >
             <ArrowLeft
               aria-hidden="true"
@@ -208,10 +208,10 @@ export function ProjectDetailPage() {
         </div>
 
         {/* Project Title & Live Project Pill Button */}
-        <div className="mt-10 md:mt-14">
+        <div className="mt-8 sm:mt-10 md:mt-14">
           <h1
             data-detail-stagger
-            className="font-serif text-4xl font-bold tracking-tight text-[#0A0A0A] sm:text-5xl md:text-6xl"
+            className="font-serif text-[clamp(2rem,8.5vw,3.75rem)] font-bold leading-[1.08] tracking-tight text-[#0A0A0A]"
           >
             {project.title}
           </h1>
@@ -222,7 +222,7 @@ export function ProjectDetailPage() {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-[#0A0A0A] px-6 py-2.5 font-mono text-xs tracking-wider text-[#0A0A0A] uppercase transition-colors duration-300 ease-out hover:bg-[#0A0A0A] hover:text-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
+                className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-[#0A0A0A] px-6 py-2.5 font-mono text-xs tracking-wider text-[#0A0A0A] uppercase transition-colors duration-300 ease-out hover:bg-[#0A0A0A] hover:text-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
               >
                 <span>Live Project</span>
                 <ArrowUpRight
@@ -235,7 +235,7 @@ export function ProjectDetailPage() {
                 href="#live-project"
                 onClick={(event) => event.preventDefault()}
                 aria-disabled="true"
-                className="group inline-flex items-center gap-2 rounded-full border border-[#0A0A0A] px-6 py-2.5 font-mono text-xs tracking-wider text-[#0A0A0A] uppercase transition-colors duration-300 ease-out hover:bg-[#0A0A0A] hover:text-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
+                className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-[#0A0A0A] px-6 py-2.5 font-mono text-xs tracking-wider text-[#0A0A0A] uppercase transition-colors duration-300 ease-out hover:bg-[#0A0A0A] hover:text-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
               >
                 <span>Live Project</span>
                 <ArrowUpRight
@@ -247,16 +247,16 @@ export function ProjectDetailPage() {
           </div>
         </div>
 
-        {/* Description & 3-Column Metadata (Full JetBrains Mono) */}
-        <div className="mt-10 grid grid-cols-1 items-start gap-10 md:mt-12 lg:grid-cols-12 lg:gap-8">
+        {/* Description & Responsive Metadata (Full JetBrains Mono) */}
+        <div className="mt-8 grid grid-cols-1 items-start gap-8 sm:mt-10 sm:gap-10 md:mt-12 lg:grid-cols-12 lg:gap-8">
           <p
             data-detail-stagger
-            className="font-mono text-xs leading-relaxed text-[#262626] md:text-[13px] lg:col-span-6"
+            className="font-mono text-xs leading-relaxed text-[#262626] sm:text-[13px] lg:col-span-6"
           >
             {project.description}
           </p>
 
-          <div className="grid grid-cols-3 gap-6 lg:col-span-6">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 lg:col-span-6">
             <div data-detail-stagger>
               <p className="mb-2 font-mono text-[11px] tracking-wider text-[#8A8A8A] uppercase">
                 Year
@@ -275,11 +275,11 @@ export function ProjectDetailPage() {
               </p>
             </div>
 
-            <div data-detail-stagger>
+            <div data-detail-stagger className="col-span-2 sm:col-span-1">
               <p className="mb-2 font-mono text-[11px] tracking-wider text-[#8A8A8A] uppercase">
                 Tech &amp; Tools
               </p>
-              <div className="flex flex-col items-start gap-1.5">
+              <div className="flex flex-row flex-wrap items-start gap-1.5 sm:flex-col">
                 {project.techStack.map((tech) => (
                   <span
                     key={tech}
@@ -297,7 +297,7 @@ export function ProjectDetailPage() {
         <section
           data-detail-gallery
           aria-label={`${project.title} screenshots`}
-          className="mt-16 grid grid-cols-1 gap-6 md:mt-24 md:grid-cols-2 md:gap-8"
+          className="mt-12 grid grid-cols-1 gap-5 sm:mt-16 sm:gap-6 md:mt-24 md:grid-cols-2 md:gap-8"
         >
           {project.gallery.map((item, index) => (
             <div
